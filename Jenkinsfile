@@ -15,7 +15,7 @@ pipeline {
                 )]) {
                     withEnv(['SONAR_HOST_URL=http://sonarqube:9000']) {
                         sh '''
-                            ./gradlew --no-daemon sonar \
+                            ./gradlew --no-daemon --info sonar \
                                 -Dsonar.projectKey=template-service-ci-test \
                                 -Dsonar.qualitygate.wait=true
                         '''
