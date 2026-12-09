@@ -6,6 +6,18 @@ pipeline {
             steps {
                 sh './gradlew --no-daemon clean build'
             }
+        },
+        stage('SonarQube-analyse') {
+            steps {
+                withCredentials([string(
+                    credentialsId: 'sonarqube-template-service-ci-test',
+                    variable: 'SONAR_TOKEN'
+                )]) {
+                    withEnv(['SONAR_HOST_URL=http://sonarqube:9000']) {
+                        sh './gradlew --no-daemon sonar -Dsonar.projectKey=template-service-ci-test'
+                    }
+                }
+            }
         }
     }
     post {
