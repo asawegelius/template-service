@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Build og test') {
             steps {
-                sh './gradlew --no-daemon build'
+                sh './gradlew --no-daemon clean build'
             }
         }
     }
