@@ -6,7 +6,7 @@ pipeline {
             steps {
                 sh './gradlew --no-daemon clean build'
             }
-        },
+        }
         stage('SonarQube-analyse') {
             steps {
                 withCredentials([string(
