@@ -12,5 +12,10 @@ pipeline {
         always {
             junit 'build/test-results/test/*.xml'
         }
+        success {
+            archiveArtifacts artifacts: 'build/libs/*.jar',
+                             excludes: 'build/libs/*-plain.jar',
+                             fingerprint: true
+        }
     }
 }
