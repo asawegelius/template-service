@@ -6,6 +6,8 @@ param (
     [string]$TemplateFlavor = "persistence"
 )
 
+$ErrorActionPreference = 'Stop'
+
 if (-not $ProjectName) {
     Write-Output "Usage: ./bootstrap-new-project.ps1 'Your New Project Name' [-ServiceSlug 'your-service-slug'] [-BasePackage 'com.example.your.service'] [-TemplateFlavor 'persistence|generic']"
     exit 1
@@ -66,7 +68,7 @@ function Replace-InFile {
 
     $content = Get-Content -Raw $Path
     $updated = $content.Replace($OldValue, $NewValue)
-    [System.IO.File]::WriteAllText($Path, $updated, [System.Text.UTF8Encoding]::new($false))
+    [System.IO.File]::WriteAllText((Convert-Path -LiteralPath $Path), $updated, [System.Text.UTF8Encoding]::new($false))
 }
 
 function Move-PackageDirectory {
@@ -141,7 +143,7 @@ function Remove-TemplateSection {
         }
     }
 
-    [System.IO.File]::WriteAllLines($Path, $result, [System.Text.UTF8Encoding]::new($false))
+    [System.IO.File]::WriteAllLines((Convert-Path -LiteralPath $Path), $result, [System.Text.UTF8Encoding]::new($false))
 }
 
 if (-not $ServiceSlug) {
@@ -274,7 +276,7 @@ $provenanceLines = @(
     "generated.template_flavor=$TemplateFlavor"
 )
 
-[System.IO.File]::WriteAllLines("template-origin.properties", $provenanceLines, [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllLines((Join-Path (Get-Location).Path "template-origin.properties"), $provenanceLines, [System.Text.UTF8Encoding]::new($false))
 Write-Output "template-origin.properties created."
 
 $readmeLines = @(
@@ -290,12 +292,20 @@ $readmeLines = @(
     "Replace this README with project-specific documentation."
 )
 
-[System.IO.File]::WriteAllLines("README.md", $readmeLines, [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllLines((Join-Path (Get-Location).Path "README.md"), $readmeLines, [System.Text.UTF8Encoding]::new($false))
 Write-Output "New README.md created."
 
 git init
+if ($LASTEXITCODE -ne 0) { throw "Git initialization failed." }
+
 git add .
+if ($LASTEXITCODE -ne 0) { throw "Git staging failed." }
+
+git update-index --chmod=+x -- gradlew
+if ($LASTEXITCODE -ne 0) { throw "Could not make gradlew executable in Git." }
+
 git commit -m "Initial commit for $ProjectName"
+if ($LASTEXITCODE -ne 0) { throw "Initial Git commit failed." }
 
 Write-Output "Git repository initialized."
 Write-Output "Project '$ProjectName' is now ready. Remember to create a new GitHub repository and add remote origin."
