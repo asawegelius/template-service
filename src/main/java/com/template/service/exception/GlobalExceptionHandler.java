@@ -1,13 +1,14 @@
 package com.template.service.exception;
 
 import com.template.service.logging.CorrelationIdFilter;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.http.ResponseEntity;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -45,8 +46,7 @@ public class GlobalExceptionHandler {
 
             return ResponseEntity.status(status)
                     .body(new ErrorResponse(errorCode.value(), message, correlationId));
-        }
-        finally {
+        } finally {
             if (previousErrorCode == null) {
                 MDC.remove(ERROR_CODE_MDC_KEY);
             } else {
