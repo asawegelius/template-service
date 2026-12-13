@@ -1,7 +1,6 @@
 package com.template.service.exception;
 
 import com.template.service.logging.CorrelationIdFilter;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
