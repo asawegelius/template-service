@@ -6,8 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Added
+- Reusable Jenkins pipeline for Gradle services with JUnit reporting, JaCoCo coverage, and executable JAR archiving.
+- Optional SonarQube Quality Gate and verified Nexus publication, with onboarding instructions in `JENKINS.md`.
 - Consistent Java formatting with Spotless, enforced in CI with an optional local pre-commit hook.
+
+### Changed
+- Both bootstrap scripts format generated Java before the initial commit and provide formatting instructions in README and AGENTS.md.
+- GitHub Actions runs Gradle `check` on Ubuntu and Windows, including the read-only Spotless check.
+- Updated Spring Boot to 3.5.16, springdoc to 2.10.1, Gradle to 9.9.3, Spock core to 2.5 for Groovy 4, and CI tooling.
 
 ## [1.2.0] - 2026-04-26
 
