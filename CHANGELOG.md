@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- Consistent Java formatting with Spotless, enforced in CI with an optional local pre-commit hook.
+
 ## [1.2.0] - 2026-04-26
 
 ### Added

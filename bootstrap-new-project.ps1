@@ -289,6 +289,8 @@ $readmeLines = @(
     "Bootstrapped from template-service ($templateReference).",
     "Template provenance is recorded in ``template-origin.properties``.",
     "",
+    "Run ``./gradlew spotlessApply`` to format Java and ``./gradlew spotlessCheck`` to check it. On Windows, use ``gradlew.bat``. To enable the optional pre-commit check, run ``git config --local core.hooksPath .githooks``.",
+    "",
     "Replace this README with project-specific documentation."
 )
 
@@ -298,11 +300,14 @@ Write-Output "New README.md created."
 git init
 if ($LASTEXITCODE -ne 0) { throw "Git initialization failed." }
 
+& .\gradlew.bat --no-daemon spotlessApply
+if ($LASTEXITCODE -ne 0) { throw "Java formatting failed." }
+
 git add .
 if ($LASTEXITCODE -ne 0) { throw "Git staging failed." }
 
-git update-index --chmod=+x -- gradlew
-if ($LASTEXITCODE -ne 0) { throw "Could not make gradlew executable in Git." }
+git update-index --chmod=+x -- gradlew .githooks/pre-commit
+if ($LASTEXITCODE -ne 0) { throw "Could not set executable permissions for gradlew and the pre-commit hook in Git." }
 
 git commit -m "Initial commit for $ProjectName"
 if ($LASTEXITCODE -ne 0) { throw "Initial Git commit failed." }

@@ -181,13 +181,17 @@ Base package: \`$BASE_PACKAGE\`
 Bootstrapped from template-service ($TEMPLATE_REFERENCE).
 Template provenance is recorded in \`template-origin.properties\`.
 
+Run \`./gradlew spotlessApply\` to format Java and \`./gradlew spotlessCheck\` to check it. On Windows, use \`gradlew.bat\`. To enable the optional pre-commit check, run \`git config --local core.hooksPath .githooks\`.
+
 Replace this README with project-specific documentation.
 EOF
 
 echo "New README.md created."
 
 git init
+sh ./gradlew --no-daemon spotlessApply
 git add .
+git update-index --chmod=+x -- gradlew .githooks/pre-commit
 git commit -m "Initial commit for $PROJECT_NAME"
 
 echo "Git repository initialized."
