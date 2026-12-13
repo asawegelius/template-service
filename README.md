@@ -76,9 +76,20 @@ git push -u origin main
 
 ## Java Formatting
 
-Run `./gradlew spotlessApply` to format Java sources, or `./gradlew spotlessCheck` to check them. On Windows, use `gradlew.bat` in place of `./gradlew`. Spotless uses Google Java Format in its four-space AOSP style. Gradle `check` and `build` include the formatting check, so both GitHub Actions and Jenkins enforce it. The bootstrap scripts format the renamed sources before creating the first commit.
+After changing Java sources or the Gradle build, format and run the project's checks in one command.
 
-To enable the repository's optional pre-commit hook for your clone, run `git config --local core.hooksPath .githooks`. It checks formatting when Java or `build.gradle` changes are staged. Run `spotlessApply` and stage the resulting changes before committing. CI checks the committed files.
+```bash
+./gradlew spotlessApply check
+```
+
+On Windows PowerShell, run `.\gradlew.bat spotlessApply check`.
+Review the resulting diff before committing.
+
+Use `spotlessCheck` for a formatting-only check that leaves the source files untouched. Add `clean` before `spotlessApply check` when you need to discard existing build outputs.
+
+Spotless uses Google Java Format in its four-space AOSP style. Gradle `check` and `build` include the formatting check, so both GitHub Actions and Jenkins enforce it. The bootstrap scripts format the renamed sources before creating the first commit.
+
+To enable the repository's optional pre-commit hook for your clone, run `git config --local core.hooksPath .githooks`. It checks formatting when Java or `build.gradle` changes are staged. Stage the resulting formatting changes before committing. CI checks the committed files.
 
 ## First Things To Change
 

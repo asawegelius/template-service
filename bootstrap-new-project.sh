@@ -181,7 +181,20 @@ Base package: \`$BASE_PACKAGE\`
 Bootstrapped from template-service ($TEMPLATE_REFERENCE).
 Template provenance is recorded in \`template-origin.properties\`.
 
-Run \`./gradlew spotlessApply\` to format Java and \`./gradlew spotlessCheck\` to check it. On Windows, use \`gradlew.bat\`. To enable the optional pre-commit check, run \`git config --local core.hooksPath .githooks\`.
+## Java Formatting
+
+After changing Java sources or the Gradle build, format and run the project's checks in one command.
+
+\`\`\`bash
+./gradlew spotlessApply check
+\`\`\`
+
+On Windows PowerShell, run \`.\gradlew.bat spotlessApply check\`.
+Review the resulting diff before committing.
+
+Use \`spotlessCheck\` for a formatting-only check that leaves the source files untouched. Add \`clean\` before \`spotlessApply check\` when you need to discard existing build outputs.
+
+To enable the optional pre-commit check, run \`git config --local core.hooksPath .githooks\`.
 
 Replace this README with project-specific documentation.
 EOF
