@@ -1,7 +1,6 @@
 package com.template.service.exception;
 
 public enum ErrorCode {
-
     BAD_REQUEST("bad_request"),
     INTERNAL_SERVER_ERROR("internal_server_error");
 

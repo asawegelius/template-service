@@ -1,13 +1,12 @@
 package com.template.service.logging;
 
-import java.io.IOException;
-import java.util.Optional;
-import java.util.UUID;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Optional;
+import java.util.UUID;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -23,16 +22,19 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     private final String correlationIdHeader;
 
     public CorrelationIdFilter(
-            @Value("${app.logging.correlation-id-header:X-Correlation-Id}") String correlationIdHeader) {
+            @Value("${app.logging.correlation-id-header:X-Correlation-Id}")
+                    String correlationIdHeader) {
         this.correlationIdHeader = correlationIdHeader;
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(
+            HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        String correlationId = Optional.ofNullable(request.getHeader(this.correlationIdHeader))
-                .filter(value -> !value.isBlank())
-                .orElseGet(() -> UUID.randomUUID().toString());
+        String correlationId =
+                Optional.ofNullable(request.getHeader(this.correlationIdHeader))
+                        .filter(value -> !value.isBlank())
+                        .orElseGet(() -> UUID.randomUUID().toString());
 
         response.setHeader(this.correlationIdHeader, correlationId);
         MDC.put(CORRELATION_ID_MDC_KEY, correlationId);
@@ -41,8 +43,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 
         try {
             filterChain.doFilter(request, response);
-        }
-        finally {
+        } finally {
             MDC.remove(CORRELATION_ID_MDC_KEY);
             MDC.remove(HTTP_METHOD_MDC_KEY);
             MDC.remove(REQUEST_PATH_MDC_KEY);

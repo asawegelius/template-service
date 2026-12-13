@@ -32,10 +32,10 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
 
-      - name: Run tests on Linux
+      - name: Check formatting and run tests on Linux
         if: runner.os != 'Windows'
-        run: ./gradlew test --no-daemon
+        run: ./gradlew check --no-daemon
 
-      - name: Run tests on Windows
+      - name: Check formatting and run tests on Windows
         if: runner.os == 'Windows'
-        run: .\gradlew.bat test --no-daemon
+        run: .\gradlew.bat check --no-daemon

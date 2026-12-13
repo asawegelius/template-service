@@ -13,6 +13,7 @@ Reusable Spring Boot service template for Java 21 projects.
 - Structured JSON logging to stdout using Spring Boot's built-in ECS format
 - Request correlation ID starter with `X-Correlation-Id` propagation
 - Spock-based test setup
+- Spotless Java formatting and an optional Git pre-commit check
 - Bootstrap support for both `persistence` and `generic` service flavors
 - Bootstrap scripts for creating a fresh project from the template
 - GitHub Actions build workflow and Dependabot configuration
@@ -34,7 +35,7 @@ git clone https://github.com/your-organization/template-service.git temp-templat
 cd temp-template-service
 ```
 
-2. Run the bootstrap script:
+2. With Java 21 available, run the bootstrap script. The Gradle Wrapper may download Gradle and the formatter on first use.
 
 Linux/macOS/WSL:
 
@@ -72,6 +73,23 @@ git branch -M main
 git remote add origin git@github.com:your-organization/your-new-project-name.git
 git push -u origin main
 ```
+
+## Java Formatting
+
+After changing Java sources or the Gradle build, format and run the project's checks in one command.
+
+```bash
+./gradlew spotlessApply check
+```
+
+On Windows PowerShell, run `.\gradlew.bat spotlessApply check`.
+Review the resulting diff before committing.
+
+Use `spotlessCheck` for a formatting-only check that leaves the source files untouched. Add `clean` before `spotlessApply check` when you need to discard existing build outputs.
+
+Spotless uses Google Java Format in its four-space AOSP style. Gradle `check` and `build` include the formatting check, so both GitHub Actions and Jenkins enforce it. The bootstrap scripts format the renamed sources before creating the first commit.
+
+To enable the repository's optional pre-commit hook for your clone, run `git config --local core.hooksPath .githooks`. It checks formatting when Java or `build.gradle` changes are staged. Stage the resulting formatting changes before committing. CI checks the committed files.
 
 ## First Things To Change
 

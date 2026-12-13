@@ -7,6 +7,5 @@ public final class ApplicationMetadata {
     public static final String SWAGGER_DESCRIPTION = "API for Template Service";
     public static final String SWAGGER_VERSION = "1.0.0";
 
-    private ApplicationMetadata() {
-    }
+    private ApplicationMetadata() {}
 }
